@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Resultados - Encuesta Posada DQ</title>
+    <title>Resultados del Equipo DQ 2026</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&family=Pacifico&display=swap');
         
@@ -268,6 +268,76 @@
                 padding: 40px 30px;
             }
         }
+
+        .container {
+            max-width: 980px;
+        }
+
+        .header {
+            margin-bottom: 32px;
+            padding: clamp(24px, 5vw, 40px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 24px;
+            box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28);
+        }
+
+        .title {
+            font-size: clamp(26px, 5vw, 38px);
+        }
+
+        .question-results {
+            margin-bottom: 20px;
+            padding: clamp(20px, 4vw, 32px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.09);
+        }
+
+        .question-results:hover {
+            transform: translateY(-2px);
+        }
+
+        .question-title {
+            font-size: clamp(19px, 3vw, 25px);
+            line-height: 1.4;
+        }
+
+        .vote-item {
+            gap: 12px;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .employee-name {
+            font-size: 18px;
+        }
+
+        .vote-count {
+            min-width: 70px;
+            font-size: 18px;
+            color: #fff;
+        }
+
+        @media (max-width: 520px) {
+            body {
+                padding: 20px 12px;
+            }
+
+            .vote-item {
+                gap: 8px;
+                padding: 10px 6px;
+            }
+
+            .rank {
+                min-width: 34px;
+                font-size: 20px;
+            }
+
+            .employee-name,
+            .vote-count {
+                font-size: 15px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -291,7 +361,7 @@
         <div class="header">
             <div style="font-size: 60px; margin-bottom: 10px;">🍦</div>
             <div class="dq-logo-text">DAIRY QUEEN</div>
-            <div class="title">🎄 Resultados Posada 2025 🎄</div>
+            <div class="title">🏆 Resultados del Equipo DQ 2026</div>
             <div class="subtitle">Los votos del equipo</div>
             <div class="total-votos" id="totalVotos">Total de votos: 0</div>
         </div>
@@ -316,7 +386,7 @@
     
     <script>
         // Contraseña para acceder (puedes cambiarla aquí)
-        const PASSWORD_CORRECTA = "dq2025"; // ⬅️ CAMBIA ESTA CONTRASEÑA
+        const PASSWORD_CORRECTA = "dq2026";
         
         // Verificar si ya está autenticado
         function verificarAutenticacion() {
@@ -389,17 +459,41 @@
         
         // Nombres de las preguntas con emojis
         const preguntasInfo = {
-            'divertido': { titulo: '😂 ¿Quién es el más DIVERTID@?', emoji: '😂' },
-            'guapo': { titulo: '😎 ¿Quién es el más GUAP@?', emoji: '😎' },
-            'companero': { titulo: '🤝 ¿Quién es la/el mejor COMPAÑER@ de turno?', emoji: '🤝' },
-            'flojo': { titulo: '😴 ¿Quién es la/el más FLOJ@?', emoji: '😴' },
-            'rapido': { titulo: '⚡ ¿Quién es el más RÁPIDO?', emoji: '⚡' },
-            'cajero': { titulo: '💰 ¿Quién es el mejor CAJERO?', emoji: '💰' },
-            'distraido': { titulo: '🌙 ¿Quién es el más DISTRAÍDO?', emoji: '🌙' },
-            'coqueto': { titulo: '😏 ¿Quién es el más COQUETO?', emoji: '😏' },
-            'puntual': { titulo: '⏰ ¿Quién es el más PUNTUAL?', emoji: '⏰' },
-            'limpio': { titulo: '✨ ¿Quién es el más LIMPIO?', emoji: '✨' }
+            divertido: { titulo: '¿Quién hace reír más al equipo?', emoji: '😂' },
+            companero: { titulo: '¿Quién es el/la mejor compañero/a de turno?', emoji: '🤝' },
+            flojo: { titulo: '¿Quién es el/la más flojo/a?', emoji: '😴' },
+            rapido: { titulo: '¿Quién es el/la más rápido/a en turno?', emoji: '⚡' },
+            distraido: { titulo: '¿Quién es el/la más distraído/a?', emoji: '🌙' },
+            puntual: { titulo: '¿Quién es el/la más puntual?', emoji: '⏰' },
+            limpio: { titulo: '¿Quién mantiene más limpio su espacio?', emoji: '✨' },
+            sobreviviente: { titulo: '¿Quién merece el premio a “Sobreviviente de milagro” por no haber renunciado este año?', emoji: '🏆' },
+            monedas: { titulo: '¿Quién pide más monedas durante el turno?', emoji: '💵' },
+            desastre: { titulo: '¿Quién es más propenso/a a tirar un bote o hacer un desastre en plena hora pico?', emoji: '🤡' },
+            hace_que_trabaja: { titulo: '¿Quién hace como que trabaja, pero no hace nada?', emoji: '🎭' },
+            chismoso: { titulo: '¿Quién es el/la más chismoso/a?', emoji: '🤫' },
+            cajero: { titulo: '¿Quién es el/la mejor cajero/a?', emoji: '💳' }
         };
+
+        const empleadosPermitidos = new Set([
+            'Jesús', 'Sergio', 'Kevin', 'Emily', 'Belén', 'Fabián', 'Andrés',
+            'Bianca', 'Abi', 'Romina', 'Elías', 'Arely', 'Mariela', 'Chew',
+            'Karla', 'Sofía', 'Erick', 'Angel', 'Miguel', 'Andrea', 'Lilian'
+        ]);
+
+        function filtrarVotos(votos) {
+            return Object.fromEntries(
+                Object.entries(votos)
+                    .filter(([pregunta]) => Object.hasOwn(preguntasInfo, pregunta))
+                    .map(([pregunta, empleados]) => [
+                        pregunta,
+                        Object.fromEntries(
+                            Object.entries(empleados)
+                                .filter(([empleado]) => empleadosPermitidos.has(empleado.trim()))
+                        )
+                    ])
+                    .filter(([, empleados]) => Object.keys(empleados).length > 0)
+            );
+        }
         
         // ===== URL DEL GOOGLE SHEET PUBLICADO COMO CSV =====
         const GOOGLE_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTA37kDBk9eEzdO2KOuY_lSTdYbkzj_98R4vS3r8_HxY9s-ZrZ6MNpITObvYmYsnG8pYjfuMvb95VAx/pub?output=csv';
@@ -448,23 +542,18 @@
             }
             
             const votos = {};
-            const preguntas = ['divertido', 'guapo', 'companero', 'flojo', 'rapido', 'cajero', 'distraido', 'coqueto', 'puntual', 'limpio'];
+            const preguntas = Object.keys(preguntasInfo);
+            const hasQuestionHeaders = headers.some((header) => Object.hasOwn(preguntasInfo, header));
             
             dataRows.forEach((row, rowIndex) => {
                 console.log(`Fila ${rowIndex + 1}:`, row);
                 preguntas.forEach((pregunta, index) => {
-                    // Buscar por índice o por nombre de encabezado
-                    let empleado = row[index];
-                    
-                    // Si no hay valor en ese índice, buscar por nombre de columna
-                    if (!empleado) {
-                        const headerIndex = headers.indexOf(pregunta);
-                        if (headerIndex !== -1) {
-                            empleado = row[headerIndex];
-                        }
-                    }
-                    
-                    if (empleado && empleado.trim() !== '') {
+                    const headerIndex = headers.indexOf(pregunta);
+                    const empleado = headerIndex !== -1
+                        ? row[headerIndex]
+                        : (hasQuestionHeaders ? '' : row[index]);
+
+                    if (empleado && empleadosPermitidos.has(empleado.trim())) {
                         if (!votos[pregunta]) votos[pregunta] = {};
                         if (!votos[pregunta][empleado]) votos[pregunta][empleado] = 0;
                         votos[pregunta][empleado]++;
@@ -507,6 +596,8 @@
                 totalEncuestas = encuestas.length;
             }
             
+            votos = filtrarVotos(votos);
+
             if (Object.keys(votos).length === 0) {
                 noVotes.style.display = 'block';
                 container.innerHTML = '';

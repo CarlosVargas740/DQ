@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Encuesta Posada - Dairy Queen</title>
+    <title>Encuesta del Equipo DQ 2026</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&family=Pacifico&display=swap');
         
@@ -908,6 +908,79 @@
                 padding: 18px;
             }
         }
+
+        .container {
+            max-width: 760px;
+            padding: clamp(24px, 5vw, 52px);
+            border-radius: 28px;
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.3);
+        }
+
+        .question-section {
+            margin: 28px 0;
+            padding: 30px;
+            border: 1px solid #f1dada;
+            border-radius: 18px;
+            background: #fff;
+            box-shadow: 0 8px 24px rgba(72, 10, 10, 0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .question-section::before,
+        .question-section::after {
+            display: none;
+        }
+
+        .question-section:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(72, 10, 10, 0.12);
+        }
+
+        .question-number {
+            top: -14px;
+            left: 18px;
+            width: 38px;
+            height: 38px;
+            font-size: 18px;
+            animation: none;
+            box-shadow: 0 3px 10px rgba(157, 2, 8, 0.25);
+        }
+
+        .question-title {
+            padding-left: 0;
+            font-size: 19px;
+        }
+
+        .emoji {
+            font-size: 25px;
+            margin-right: 8px;
+            animation: none;
+        }
+
+        select {
+            min-height: 52px;
+            border: 1px solid #d5caca;
+            border-radius: 12px;
+            background-color: #fff;
+        }
+
+        select:focus-visible,
+        .submit-btn:focus-visible,
+        .results-btn:focus-visible {
+            outline: 3px solid #ffd166;
+            outline-offset: 3px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
     </style>
 </head>
 <body>
@@ -916,7 +989,7 @@
         <div class="already-voted-box">
             <span class="emoji-big">🎄</span>
             <h1>¡Ya participaste!</h1>
-            <p>Gracias por votar en la encuesta de la Posada DQ 2025.<br>Solo se permite una participación por persona.</p>
+            <p>Gracias por votar en la encuesta del Equipo DQ 2026.<br>Solo se permite una participación por persona.</p>
             <div class="vote-info">
                 <p>📅 <strong>Fecha de tu voto:</strong> <span id="voteDate">-</span></p>
                 <p>🕐 <strong>Hora:</strong> <span id="voteTime">-</span></p>
@@ -976,7 +1049,7 @@
             const ctx = canvas.getContext('2d');
             ctx.textBaseline = 'top';
             ctx.font = '14px Arial';
-            ctx.fillText('DQ2025', 2, 2);
+            ctx.fillText('DQ2026', 2, 2);
             const canvasData = canvas.toDataURL();
             
             const screenData = `${screen.width}x${screen.height}x${screen.colorDepth}`;
@@ -1111,340 +1184,12 @@
                 </div>
             </div>
             <div class="dq-logo-text">DAIRY QUEEN</div>
-            <div class="subtitle">🎄 Encuesta Posada 2025 🎄</div>
-            <div class="fun-text">¡Es hora de ser honestos! 😄</div>
+            <div class="subtitle">🏆 Encuesta del Equipo DQ 2026</div>
+            <div class="fun-text">Reconozcamos lo mejor —y lo más divertido— del equipo 😄</div>
         </div>
         
         <form id="encuestaForm" style="margin-top: 40px;">
-            <!-- Pregunta 1 -->
-            <div class="question-section">
-                <div class="question-number">1</div>
-                <div class="question-title">
-                    <span class="emoji">😂</span>¿Quién es el más DIVERTID@?
-                </div>
-                <select name="divertido" required>
-                    <option value="">Selecciona un compañero...</option>
-                    <option value="Ivan">Ivan</option>
-                    <option value="Angelito">Angelito</option>
-                    <option value="Alexis">Alexis</option>
-                    <option value="Lilian">Lilian</option>
-                    <option value="Gaytan">Gaytan</option>
-                    <option value="Jose Miguel">Jose Miguel</option>
-                    <option value="Adrian">Adrian</option>
-                    <option value="Oscar">Oscar</option>
-                    <option value="Melissa">Melissa</option>
-                    <option value="Jesus">Jesus</option>
-                    <option value="Leo">Leo</option>
-                    <option value="Claudia">Claudia</option>
-                    <option value="Diego">Diego</option>
-                    <option value="Omar">Omar</option>
-                    <option value="Cecilia">Cecilia</option>
-                    <option value="Sergio">Sergio</option>
-                    <option value="Abi">Abi</option>
-                    <option value="Belen">Belen</option>
-                    <option value="Chew">Chew</option>
-                    <option value="Alex">Alex</option>
-                    <option value="Andrea">Andrea</option>
-                    <option value="Carlos">Carlos</option>
-                </select>
-            </div>
-            
-            <!-- Pregunta 2 -->
-            <div class="question-section">
-                <div class="question-number">2</div>
-                <div class="question-title">
-                    <span class="emoji">😎</span>¿Quién es el más GUAP@?
-                </div>
-                <select name="guapo" required>
-                    <option value="">Selecciona un compañero...</option>
-                    <option value="Ivan">Ivan</option>
-                    <option value="Angelito">Angelito</option>
-                    <option value="Alexis">Alexis</option>
-                    <option value="Lilian">Lilian</option>
-                    <option value="Gaytan">Gaytan</option>
-                    <option value="Jose Miguel">Jose Miguel</option>
-                    <option value="Adrian">Adrian</option>
-                    <option value="Oscar">Oscar</option>
-                    <option value="Melissa">Melissa</option>
-                    <option value="Jesus">Jesus</option>
-                    <option value="Leo">Leo</option>
-                    <option value="Claudia">Claudia</option>
-                    <option value="Diego">Diego</option>
-                    <option value="Omar">Omar</option>
-                    <option value="Cecilia">Cecilia</option>
-                    <option value="Sergio">Sergio</option>
-                    <option value="Abi">Abi</option>
-                    <option value="Belen">Belen</option>
-                    <option value="Chew">Chew</option>
-                    <option value="Alex">Alex</option>
-                    <option value="Andrea">Andrea</option>
-                    <option value="Carlos">Carlos</option>
-                </select>
-            </div>
-            
-            <!-- Pregunta 3 -->
-            <div class="question-section">
-                <div class="question-number">3</div>
-                <div class="question-title">
-                    <span class="emoji">🤝</span>¿Quién es la/el mejor COMPAÑER@ de turno?
-                </div>
-                <select name="companero" required>
-                    <option value="">Selecciona un compañero...</option>
-                    <option value="Ivan">Ivan</option>
-                    <option value="Angelito">Angelito</option>
-                    <option value="Alexis">Alexis</option>
-                    <option value="Lilian">Lilian</option>
-                    <option value="Gaytan">Gaytan</option>
-                    <option value="Jose Miguel">Jose Miguel</option>
-                    <option value="Adrian">Adrian</option>
-                    <option value="Oscar">Oscar</option>
-                    <option value="Melissa">Melissa</option>
-                    <option value="Jesus">Jesus</option>
-                    <option value="Leo">Leo</option>
-                    <option value="Claudia">Claudia</option>
-                    <option value="Diego">Diego</option>
-                    <option value="Omar">Omar</option>
-                    <option value="Cecilia">Cecilia</option>
-                    <option value="Sergio">Sergio</option>
-                    <option value="Abi">Abi</option>
-                    <option value="Belen">Belen</option>
-                    <option value="Chew">Chew</option>
-                    <option value="Alex">Alex</option>
-                    <option value="Andrea">Andrea</option>
-                    <option value="Carlos">Carlos</option>
-                </select>
-            </div>
-            
-            <!-- Pregunta 4 -->
-            <div class="question-section">
-                <div class="question-number">4</div>
-                <div class="question-title">
-                    <span class="emoji">😴</span>¿Quién es la/el más FLOJ@?
-                </div>
-                <select name="flojo" required>
-                    <option value="">Selecciona un compañero...</option>
-                    <option value="Ivan">Ivan</option>
-                    <option value="Angelito">Angelito</option>
-                    <option value="Alexis">Alexis</option>
-                    <option value="Lilian">Lilian</option>
-                    <option value="Gaytan">Gaytan</option>
-                    <option value="Jose Miguel">Jose Miguel</option>
-                    <option value="Adrian">Adrian</option>
-                    <option value="Oscar">Oscar</option>
-                    <option value="Melissa">Melissa</option>
-                    <option value="Jesus">Jesus</option>
-                    <option value="Leo">Leo</option>
-                    <option value="Claudia">Claudia</option>
-                    <option value="Diego">Diego</option>
-                    <option value="Omar">Omar</option>
-                    <option value="Cecilia">Cecilia</option>
-                    <option value="Sergio">Sergio</option>
-                    <option value="Abi">Abi</option>
-                    <option value="Belen">Belen</option>
-                    <option value="Chew">Chew</option>
-                    <option value="Alex">Alex</option>
-                    <option value="Andrea">Andrea</option>
-                    <option value="Carlos">Carlos</option>
-                </select>
-            </div>
-            
-            <!-- Pregunta 5 -->
-            <div class="question-section">
-                <div class="question-number">5</div>
-                <div class="question-title">
-                    <span class="emoji">⚡</span>¿Quién es el más RÁPIDO?
-                </div>
-                <select name="rapido" required>
-                    <option value="">Selecciona un compañero...</option>
-                    <option value="Ivan">Ivan</option>
-                    <option value="Angelito">Angelito</option>
-                    <option value="Alexis">Alexis</option>
-                    <option value="Lilian">Lilian</option>
-                    <option value="Gaytan">Gaytan</option>
-                    <option value="Jose Miguel">Jose Miguel</option>
-                    <option value="Adrian">Adrian</option>
-                    <option value="Oscar">Oscar</option>
-                    <option value="Melissa">Melissa</option>
-                    <option value="Jesus">Jesus</option>
-                    <option value="Leo">Leo</option>
-                    <option value="Claudia">Claudia</option>
-                    <option value="Diego">Diego</option>
-                    <option value="Omar">Omar</option>
-                    <option value="Cecilia">Cecilia</option>
-                    <option value="Sergio">Sergio</option>
-                    <option value="Abi">Abi</option>
-                    <option value="Belen">Belen</option>
-                    <option value="Chew">Chew</option>
-                    <option value="Alex">Alex</option>
-                    <option value="Andrea">Andrea</option>
-                    <option value="Carlos">Carlos</option>
-                </select>
-            </div>
-            
-            <!-- Pregunta 6 -->
-            <div class="question-section">
-                <div class="question-number">6</div>
-                <div class="question-title">
-                    <span class="emoji">💰</span>¿Quién es el mejor CAJERO?
-                </div>
-                <select name="cajero" required>
-                    <option value="">Selecciona un compañero...</option>
-                    <option value="Ivan">Ivan</option>
-                    <option value="Angelito">Angelito</option>
-                    <option value="Alexis">Alexis</option>
-                    <option value="Lilian">Lilian</option>
-                    <option value="Gaytan">Gaytan</option>
-                    <option value="Jose Miguel">Jose Miguel</option>
-                    <option value="Adrian">Adrian</option>
-                    <option value="Oscar">Oscar</option>
-                    <option value="Melissa">Melissa</option>
-                    <option value="Jesus">Jesus</option>
-                    <option value="Leo">Leo</option>
-                    <option value="Claudia">Claudia</option>
-                    <option value="Diego">Diego</option>
-                    <option value="Omar">Omar</option>
-                    <option value="Cecilia">Cecilia</option>
-                    <option value="Sergio">Sergio</option>
-                    <option value="Abi">Abi</option>
-                    <option value="Belen">Belen</option>
-                    <option value="Chew">Chew</option>
-                    <option value="Alex">Alex</option>
-                    <option value="Andrea">Andrea</option>
-                    <option value="Carlos">Carlos</option>
-                </select>
-            </div>
-            
-            <!-- Pregunta 7 -->
-            <div class="question-section">
-                <div class="question-number">7</div>
-                <div class="question-title">
-                    <span class="emoji">🌙</span>¿Quién es el más DISTRAÍDO?
-                </div>
-                <select name="distraido" required>
-                    <option value="">Selecciona un compañero...</option>
-                    <option value="Ivan">Ivan</option>
-                    <option value="Angelito">Angelito</option>
-                    <option value="Alexis">Alexis</option>
-                    <option value="Lilian">Lilian</option>
-                    <option value="Gaytan">Gaytan</option>
-                    <option value="Jose Miguel">Jose Miguel</option>
-                    <option value="Adrian">Adrian</option>
-                    <option value="Oscar">Oscar</option>
-                    <option value="Melissa">Melissa</option>
-                    <option value="Jesus">Jesus</option>
-                    <option value="Leo">Leo</option>
-                    <option value="Claudia">Claudia</option>
-                    <option value="Diego">Diego</option>
-                    <option value="Omar">Omar</option>
-                    <option value="Cecilia">Cecilia</option>
-                    <option value="Sergio">Sergio</option>
-                    <option value="Abi">Abi</option>
-                    <option value="Belen">Belen</option>
-                    <option value="Chew">Chew</option>
-                    <option value="Alex">Alex</option>
-                    <option value="Andrea">Andrea</option>
-                    <option value="Carlos">Carlos</option>
-                </select>
-            </div>
-            
-            <!-- Pregunta 8 -->
-            <div class="question-section">
-                <div class="question-number">8</div>
-                <div class="question-title">
-                    <span class="emoji">😏</span>¿Quién es el más COQUETO?
-                </div>
-                <select name="coqueto" required>
-                    <option value="">Selecciona un compañero...</option>
-                    <option value="Ivan">Ivan</option>
-                    <option value="Angelito">Angelito</option>
-                    <option value="Alexis">Alexis</option>
-                    <option value="Lilian">Lilian</option>
-                    <option value="Gaytan">Gaytan</option>
-                    <option value="Jose Miguel">Jose Miguel</option>
-                    <option value="Adrian">Adrian</option>
-                    <option value="Oscar">Oscar</option>
-                    <option value="Melissa">Melissa</option>
-                    <option value="Jesus">Jesus</option>
-                    <option value="Leo">Leo</option>
-                    <option value="Claudia">Claudia</option>
-                    <option value="Diego">Diego</option>
-                    <option value="Omar">Omar</option>
-                    <option value="Cecilia">Cecilia</option>
-                    <option value="Sergio">Sergio</option>
-                    <option value="Abi">Abi</option>
-                    <option value="Belen">Belen</option>
-                    <option value="Chew">Chew</option>
-                    <option value="Alex">Alex</option>
-                    <option value="Andrea">Andrea</option>
-                    <option value="Carlos">Carlos</option>
-                </select>
-            </div>
-            
-            <!-- Pregunta 9 -->
-            <div class="question-section">
-                <div class="question-number">9</div>
-                <div class="question-title">
-                    <span class="emoji">⏰</span>¿Quién es el más PUNTUAL?
-                </div>
-                <select name="puntual" required>
-                    <option value="">Selecciona un compañero...</option>
-                    <option value="Ivan">Ivan</option>
-                    <option value="Angelito">Angelito</option>
-                    <option value="Alexis">Alexis</option>
-                    <option value="Lilian">Lilian</option>
-                    <option value="Gaytan">Gaytan</option>
-                    <option value="Jose Miguel">Jose Miguel</option>
-                    <option value="Adrian">Adrian</option>
-                    <option value="Oscar">Oscar</option>
-                    <option value="Melissa">Melissa</option>
-                    <option value="Jesus">Jesus</option>
-                    <option value="Leo">Leo</option>
-                    <option value="Claudia">Claudia</option>
-                    <option value="Diego">Diego</option>
-                    <option value="Omar">Omar</option>
-                    <option value="Cecilia">Cecilia</option>
-                    <option value="Sergio">Sergio</option>
-                    <option value="Abi">Abi</option>
-                    <option value="Belen">Belen</option>
-                    <option value="Chew">Chew</option>
-                    <option value="Alex">Alex</option>
-                    <option value="Andrea">Andrea</option>
-                    <option value="Carlos">Carlos</option>
-                </select>
-            </div>
-            
-            <!-- Pregunta 10 -->
-            <div class="question-section">
-                <div class="question-number">10</div>
-                <div class="question-title">
-                    <span class="emoji">✨</span>¿Quién es el más LIMPIO?
-                </div>
-                <select name="limpio" required>
-                    <option value="">Selecciona un compañero...</option>
-                    <option value="Ivan">Ivan</option>
-                    <option value="Angelito">Angelito</option>
-                    <option value="Alexis">Alexis</option>
-                    <option value="Lilian">Lilian</option>
-                    <option value="Gaytan">Gaytan</option>
-                    <option value="Jose Miguel">Jose Miguel</option>
-                    <option value="Adrian">Adrian</option>
-                    <option value="Oscar">Oscar</option>
-                    <option value="Melissa">Melissa</option>
-                    <option value="Jesus">Jesus</option>
-                    <option value="Leo">Leo</option>
-                    <option value="Claudia">Claudia</option>
-                    <option value="Diego">Diego</option>
-                    <option value="Omar">Omar</option>
-                    <option value="Cecilia">Cecilia</option>
-                    <option value="Sergio">Sergio</option>
-                    <option value="Abi">Abi</option>
-                    <option value="Belen">Belen</option>
-                    <option value="Chew">Chew</option>
-                    <option value="Alex">Alex</option>
-                    <option value="Andrea">Andrea</option>
-                    <option value="Carlos">Carlos</option>
-                </select>
-            </div>
+            <div id="questionsContainer"></div>
             
             <button type="submit" class="submit-btn">
                 <span>🎁 Enviar Respuestas 🎁</span>
@@ -1507,6 +1252,69 @@
             }
         }
         
+        const empleadosDQ = [
+            'Jesús', 'Sergio', 'Kevin', 'Emily', 'Belén', 'Fabián', 'Andrés',
+            'Bianca', 'Abi', 'Romina', 'Elías', 'Arely', 'Mariela', 'Chew',
+            'Karla', 'Sofía', 'Erick', 'Angel', 'Miguel', 'Andrea', 'Lilian'
+        ];
+
+        const preguntasDQ = [
+            { key: 'divertido', emoji: '😂', titulo: '¿Quién hace reír más al equipo?' },
+            { key: 'companero', emoji: '🤝', titulo: '¿Quién es el/la mejor compañero/a de turno?' },
+            { key: 'flojo', emoji: '😴', titulo: '¿Quién es el/la más flojo/a?' },
+            { key: 'rapido', emoji: '⚡', titulo: '¿Quién es el/la más rápido/a en turno?' },
+            { key: 'distraido', emoji: '🌙', titulo: '¿Quién es el/la más distraído/a?' },
+            { key: 'puntual', emoji: '⏰', titulo: '¿Quién es el/la más puntual?' },
+            { key: 'limpio', emoji: '✨', titulo: '¿Quién mantiene más limpio su espacio?' },
+            { key: 'sobreviviente', emoji: '🏆', titulo: '¿Quién merece el premio a “Sobreviviente de milagro” por no haber renunciado este año?' },
+            { key: 'monedas', emoji: '💵', titulo: '¿Quién pide más monedas durante el turno?' },
+            { key: 'desastre', emoji: '🤡', titulo: '¿Quién es más propenso/a a tirar un bote o hacer un desastre en plena hora pico?' },
+            { key: 'hace_que_trabaja', emoji: '🎭', titulo: '¿Quién hace como que trabaja, pero no hace nada?' },
+            { key: 'chismoso', emoji: '🤫', titulo: '¿Quién es el/la más chismoso/a?' },
+            { key: 'cajero', emoji: '💳', titulo: '¿Quién es el/la mejor cajero/a?' }
+        ];
+
+        const questionsContainer = document.getElementById('questionsContainer');
+        preguntasDQ.forEach(({ key, emoji, titulo }, index) => {
+            const section = document.createElement('section');
+            section.className = 'question-section';
+
+            const number = document.createElement('div');
+            number.className = 'question-number';
+            number.textContent = String(index + 1);
+            section.appendChild(number);
+
+            const heading = document.createElement('div');
+            heading.className = 'question-title';
+            heading.id = `question-${key}`;
+
+            const icon = document.createElement('span');
+            icon.className = 'emoji';
+            icon.textContent = emoji;
+            heading.append(icon, document.createTextNode(titulo));
+            section.appendChild(heading);
+
+            const select = document.createElement('select');
+            select.name = key;
+            select.required = true;
+            select.setAttribute('aria-labelledby', heading.id);
+
+            const placeholder = document.createElement('option');
+            placeholder.value = '';
+            placeholder.textContent = 'Selecciona un compañero...';
+            select.appendChild(placeholder);
+
+            empleadosDQ.forEach((empleado) => {
+                const option = document.createElement('option');
+                option.value = empleado;
+                option.textContent = empleado;
+                select.appendChild(option);
+            });
+
+            section.appendChild(select);
+            questionsContainer.appendChild(section);
+        });
+
         // Manejo del formulario
         document.getElementById('encuestaForm').addEventListener('submit', async function(e) {
             e.preventDefault();
@@ -1744,7 +1552,7 @@
         // Mensaje de bienvenida animado
         setTimeout(() => {
             const welcome = document.createElement('div');
-            welcome.innerHTML = '🎄 ¡Bienvenido a la Encuesta de Posada DQ 2025! 🎄';
+            welcome.innerHTML = '✨ ¡Bienvenido/a a los premios del equipo DQ 2026! ✨';
             welcome.style.cssText = `
                 position: fixed;
                 top: 50%;
