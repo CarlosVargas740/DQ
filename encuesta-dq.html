@@ -1203,8 +1203,8 @@
             <div class="success-message">
                 <div style="font-size: 60px; margin-bottom: 15px;">🎉</div>
                 ¡Gracias por participar en la encuesta!
-                <div style="font-size: 18px; margin-top: 10px; opacity: 0.9;">
-                    Tus respuestas han sido guardadas 🎄
+                <div class="save-status" style="font-size: 18px; margin-top: 10px; opacity: 0.9;">
+                    Guardando tus respuestas...
                 </div>
             </div>
         </form>
@@ -1342,18 +1342,19 @@
             
             // ===== ENVIAR A GOOGLE SHEETS =====
             const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx5MOTGp1Y3-XahcyM-FUXJkaNqY6EY898uEfv7SGtBUORvQMrysoCrNIBHgivViz3W0g/exec';
+            let solicitudSheetsEnviada = false;
             
             try {
-                // Enviar datos a Google Sheets
                 await fetch(GOOGLE_SCRIPT_URL, {
                     method: 'POST',
                     mode: 'no-cors',
                     headers: {
-                        'Content-Type': 'application/json',
+                        'Content-Type': 'text/plain;charset=UTF-8',
                     },
                     body: JSON.stringify(respuestas)
                 });
-                console.log('Datos enviados a Google Sheets');
+                solicitudSheetsEnviada = true;
+                console.info('Solicitud de respuestas enviada a Google Sheets.');
             } catch (error) {
                 console.error('Error al enviar a Google Sheets:', error);
             }
@@ -1377,6 +1378,11 @@
             }
             
             localStorage.setItem('votosDQ', JSON.stringify(votos));
+
+            const saveStatus = successMsg.querySelector('.save-status');
+            saveStatus.textContent = solicitudSheetsEnviada
+                ? 'Se guardó una copia en este dispositivo y se envió la solicitud a Google Sheets. El navegador no puede confirmar el registro en la hoja.'
+                : 'Se guardó una copia en este dispositivo, pero no se pudo enviar a Google Sheets. Pide al administrador revisar la conexión.';
             
             // ===== MARCAR COMO VOTADO =====
             markAsVoted();
